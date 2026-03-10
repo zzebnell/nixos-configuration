@@ -57,7 +57,7 @@
 # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.zebnel = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "vboxusers" ]; # Enable ‘sudo’ for the user.
       packages = with pkgs; [
 
       ];
@@ -71,6 +71,7 @@
 
   programs.firefox.enable = true;
   programs.zsh.enable = true;
+  programs.zoom-us.enable = true;
 
   programs.neovim = {
     enable = true;
@@ -96,6 +97,22 @@
     ];
   };
 
+  programs.git = {
+    enable = true;
+    config = {
+      user = {
+        name = "Leonel Zeballos Aldunate";
+        email = "zeballos.leonel@outlook.com";
+      };
+      init = {
+        defaultBranch = "main";
+      };
+      core = {
+        editor = "nvim";
+      };
+    };
+  };
+
 # List packages installed in system profile.
 # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -103,7 +120,6 @@
     wget
     fastfetch
     spotify
-    git
     curl
     kitty
     jdk
@@ -114,6 +130,15 @@
     bluej
     vlc
     discord
+    tree
+    microsoft-edge
+
+    texliveFull
+    zathura
+    psmisc
+
+    ripgrep
+    fd
   ];
 
 # Some programs need SUID wrappers, can be configured further or are
@@ -171,4 +196,3 @@
   system.stateVersion = "25.11"; # Did you read the comment?
 
 }
-
