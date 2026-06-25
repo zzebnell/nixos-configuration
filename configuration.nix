@@ -17,7 +17,7 @@
   networking.hostName = "faraday";
   networking.networkmanager.enable = true;
 
-  time.timeZone = "America/La_Paz";  
+  time.timeZone = "America/La_Paz";
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -58,12 +58,12 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.zebnel = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "docker" ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
-      
+       
     ];
   };
-
+  
   users.extraUsers.zebnel = {
     shell = pkgs.zsh;
   };
@@ -114,6 +114,10 @@
     localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
   };
 
+  virtualisation.docker = {
+    enable = true;
+  };
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -131,6 +135,16 @@
     vlc
     tree
     discord
+    dbeaver-bin
+    postman
+    obsidian
+    flyctl
+    bun
+    anki
+    codecrafters-cli
+    libreoffice
+    docker-compose
+    cisco-packet-tracer_9
 
     texliveFull
     zathura
@@ -151,11 +165,31 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh.enable = true;
 
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
   services.flatpak.enable = true;
+  services.postgresql = {
+    enable = true;
+    ensureDatabases = [ "tis_local" ];
+    ensureUsers = [
+      {
+        name = "zebnel";
+        ensureClauses = {
+          superuser = true;
+          login = true;
+          createrole = true;
+          createdb = true;
+        };
+      }
+    ];
+    authentication = pkgs.lib.mkOverride 10 ''
+      #type database  DBuser  auth-method
+      local all       all     trust
+      host  all       all     127.0.0.1/32   trust
+    '';
+  };
 
   fonts.packages = with pkgs; [
     noto-fonts
